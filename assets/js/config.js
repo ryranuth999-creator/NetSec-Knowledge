@@ -36,8 +36,10 @@
       km: 'រៀនបណ្តាញកុំព្យូទ័រ។ យល់ពីសន្តិសុខ។ ចែករំលែកចំណេះដឹង។'
     },
     siteUrl: 'https://ryranuth999-creator.github.io/NetSec-Knowledge',
-    // Auto-uses local PHP backend on localhost; set production URL (e.g., https://your-site.infinityfreeapp.com) when deployed
-    apiBaseUrl: /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ? 'http://127.0.0.1:8080' : '',
+    // Uses local PHP backend on localhost, and InfinityFree backend in production
+    apiBaseUrl: /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
+      ? 'http://127.0.0.1:8080'
+      : 'https://netsec-backend.42web.io',
     author: {
       name: 'Nuth Kach',
       role: {
