@@ -9,12 +9,12 @@
   const { SITE_CONFIG, CATEGORIES, QUICK_CLI_SNIPPETS, LABS_DATA, CHEAT_SHEETS, CONFIG_EXAMPLES, LEARNING_RESOURCES, COMMON_PORTS, resolvePath } = window.NETSEC;
   const { t, getLocalized } = window.NETSEC_I18N;
   const { escapeHtml, buildCodeBlockHtml } = window.NETSEC_MD;
-  const { ICONS, loadArticles, createArticleCard, copyText, showToast } = window.NETSEC_APP;
+  const { ICONS, loadCategories, loadArticles, createArticleCard, copyText, showToast } = window.NETSEC_APP;
   const { calculateSubnet, formatBinaryHtml, allocateVlsm } = window.NETSEC_CALC;
 
   /* ---------- HOME PAGE ---------- */
   async function renderHome() {
-    const articles = await loadArticles();
+    const [, articles] = await Promise.all([loadCategories(), loadArticles()]);
     const totalSubtopics = CATEGORIES.reduce((sum, c) => sum + c.subcategories.length, 0);
 
     const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
@@ -124,7 +124,7 @@
 
   /* ---------- CATEGORIES PAGE ---------- */
   async function renderCategories() {
-    const articles = await loadArticles();
+    const [, articles] = await Promise.all([loadCategories(), loadArticles()]);
     const jumpHost = document.getElementById('category-jump-pills');
     const listHost = document.getElementById('categories-sections-host');
     const searchInput = document.getElementById('category-filter-input');
@@ -188,7 +188,7 @@
 
   /* ---------- ARTICLES PAGE ---------- */
   async function renderArticlesPage() {
-    const articles = await loadArticles();
+    const [, articles] = await Promise.all([loadCategories(), loadArticles()]);
     const gridHost = document.getElementById('articles-grid-host');
     const pillsHost = document.getElementById('articles-category-pills');
     const searchEl = document.getElementById('articles-search-input');
@@ -622,4 +622,5 @@
     routePage();
   }
   document.addEventListener('netsec:langchange', routePage);
+  document.addEventListener('netsec:categoriesloaded', routePage);
 })();

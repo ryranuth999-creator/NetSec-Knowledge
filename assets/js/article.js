@@ -96,17 +96,91 @@
     const articles = await loadArticles();
     const idx = articles.findIndex((a) => a.slug === slug);
     const metaIndex = idx >= 0 ? articles[idx] : null;
+    const preferApi = new URLSearchParams(window.location.search).get('source') === 'api' || (metaIndex && metaIndex.source === 'api');
 
-    let mdResult;
-    try {
-      mdResult = await fetchMarkdownWithFallback(slug, lang);
-    } catch (_) {
+    let mdResult = null;
+    let apiLesson = null;
+
+    if (preferApi && window.NETSEC_API && window.NETSEC_API.isApiEnabled()) {
+      try {
+        const res = await window.NETSEC_API.fetchLessonBySlug(slug, lang);
+        apiLesson = res.data;
+      } catch (_) {
+        /* fall back to static markdown below */
+      }
+    }
+
+    if (!apiLesson) {
+      try {
+        mdResult = await fetchMarkdownWithFallback(slug, lang);
+      } catch (_) {
+        if (!preferApi && window.NETSEC_API && window.NETSEC_API.isApiEnabled()) {
+          try {
+            const res = await window.NETSEC_API.fetchLessonBySlug(slug, lang);
+            apiLesson = res.data;
+          } catch (_) {
+            /* handled below */
+          }
+        }
+      }
+    }
+
+    if (!apiLesson && !mdResult) {
       host.innerHTML = `<div class="container section"><div class="empty-state"><h3>${escapeHtml(t('article.notFoundTitle'))}</h3><p>${escapeHtml(t('article.notFoundDesc'))}</p><a class="btn btn-primary" href="${escapeHtml(resolvePath('articles/index.html'))}">${escapeHtml(t('article.backToArticles'))}</a></div></div>`;
       return;
     }
 
-    const { meta: fm, body } = parseFrontmatter(mdResult.text);
-    const { html: proseHtml, toc } = renderMarkdown(body, { resolvePath });
+    let fm = {};
+    let proseHtml = '';
+    let toc = [];
+
+    if (apiLesson) {
+      const apiBase = window.NETSEC_API.getApiBase();
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(apiLesson.content || '');
+
+      // Normalize relative upload paths from TinyMCE/backend
+      tmp.querySelectorAll('img').forEach((img) => {
+        const src = img.getAttribute('src') || '';
+        if (src.startsWith('../uploads/')) {
+          img.setAttribute('src', apiBase + '/' + src.replace(/^\.\.\//, ''));
+        } else if (src.startsWith('uploads/')) {
+          img.setAttribute('src', apiBase + '/' + src);
+        }
+        img.setAttribute('data-lightbox', 'true');
+      });
+
+      // Extract TOC from H2/H3 headings
+      const used = new Set();
+      tmp.querySelectorAll('h2, h3').forEach((h, i) => {
+        let id = (h.textContent || 'section').trim().toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-') || ('sec-' + i);
+        while (used.has(id)) id += '-' + i;
+        used.add(id);
+        h.id = id;
+        toc.push({ depth: Number(h.tagName.slice(1)), id, text: h.textContent.trim() });
+      });
+
+      proseHtml = tmp.innerHTML;
+      const catSlug = (apiLesson.category && apiLesson.category.slug) || 'networking';
+      fm = {
+        title: apiLesson.title,
+        description: apiLesson.excerpt,
+        category: catSlug === 'cybersecurity' ? 'general-security' : catSlug,
+        subcategory: catSlug,
+        author: apiLesson.author,
+        date: String(apiLesson.published_at || apiLesson.created_at || '').slice(0, 10),
+        readingTime: apiLesson.reading_time || 5,
+        difficulty: 'intermediate',
+        image: apiLesson.featured_image ? window.NETSEC_API.resolveApiImage(apiLesson.featured_image) : 'assets/images/cover-security.jpg',
+        tags: [catSlug]
+      };
+    } else {
+      const parsed = parseFrontmatter(mdResult.text);
+      fm = parsed.meta;
+      const rendered = renderMarkdown(parsed.body, { resolvePath });
+      proseHtml = rendered.html;
+      toc = rendered.toc;
+    }
 
     const title = fm.title || (metaIndex ? getLocalized(metaIndex.title) : slug);
     const description = fm.description || (metaIndex ? getLocalized(metaIndex.description) : '');
@@ -114,7 +188,7 @@
     const subId = fm.subcategory || (metaIndex ? metaIndex.subcategory : '');
     const author = fm.author || (metaIndex ? metaIndex.author : SITE_CONFIG.author.name);
     const date = fm.date || (metaIndex ? metaIndex.date : '');
-    const readTime = fm.readingTime || (metaIndex ? metaIndex.readingTime : estimateReadingTime(body));
+    const readTime = fm.readingTime || (metaIndex ? metaIndex.readingTime : 5);
     const difficulty = (fm.difficulty || (metaIndex ? metaIndex.difficulty : 'beginner')).toLowerCase();
     const coverImg = fm.image || (metaIndex ? metaIndex.image : 'assets/images/cover-networking.svg');
     const tags = Array.isArray(fm.tags) ? fm.tags : (metaIndex && Array.isArray(metaIndex.tags) ? metaIndex.tags : []);
@@ -130,7 +204,7 @@
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:type', 'article');
 
-    const fallbackBanner = mdResult.isFallback
+    const fallbackBanner = mdResult && mdResult.isFallback
       ? `<div class="callout callout-note"><div class="callout-title">EN Fallback</div><p>${escapeHtml(t('common.langFallbackNotice'))}</p></div>`
       : '';
 

@@ -57,25 +57,99 @@
     { key: 'contact', labelKey: 'nav.contact', href: 'contact/index.html' }
   ];
 
-  /* Cached Articles Loader */
+  /* Cached Categories Loader (merges live categories from PHP Backend API) */
+  let categoriesPromise = null;
+  function loadCategories() {
+    if (categoriesPromise) return categoriesPromise;
+    if (!window.NETSEC_API || !window.NETSEC_API.isApiEnabled()) {
+      categoriesPromise = Promise.resolve(CATEGORIES);
+      return categoriesPromise;
+    }
+
+    categoriesPromise = window.NETSEC_API.fetchCategories('en')
+      .then((res) => {
+        const list = Array.isArray(res.data) ? res.data : [];
+        let added = false;
+        list.forEach((item) => {
+          if (!item || !item.slug) return;
+          const mappedId = item.slug === 'cybersecurity' ? 'general-security' : item.slug;
+          const existing = CATEGORIES.find((c) => c.id === mappedId);
+          if (existing) {
+            if (item.name_en) existing.name.en = item.name_en;
+            if (item.name_km) existing.name.km = item.name_km;
+            return;
+          }
+          CATEGORIES.push({
+            id: mappedId,
+            icon: 'shield',
+            image: 'assets/images/cover-security.jpg',
+            name: {
+              en: item.name_en || item.slug,
+              km: item.name_km || item.name_en || item.slug,
+            },
+            desc: {
+              en: 'Technical lessons and practical guides for ' + (item.name_en || item.slug) + '.',
+              km: 'មេរៀនបច្ចេកទេស និងការអនុវត្តសម្រាប់ ' + (item.name_km || item.name_en || item.slug) + '។',
+            },
+            subcategories: [
+              {
+                id: mappedId,
+                name: {
+                  en: item.name_en || item.slug,
+                  km: item.name_km || item.name_en || item.slug,
+                },
+                desc: {
+                  en: 'Published lessons in ' + (item.name_en || item.slug) + '.',
+                  km: 'មេរៀនដែលបានបោះពុម្ពក្នុង ' + (item.name_km || item.name_en || item.slug) + '។',
+                },
+              },
+            ],
+          });
+          added = true;
+        });
+
+        if (added) {
+          renderCategoryNav();
+          renderFooter();
+          document.dispatchEvent(new CustomEvent('netsec:categoriesloaded'));
+        }
+        return CATEGORIES;
+      })
+      .catch(() => CATEGORIES);
+
+    return categoriesPromise;
+  }
+
+  /* Cached Articles Loader (merges static Markdown + live PHP Backend API) */
   let articlesPromise = null;
   function loadArticles() {
     if (window.__NETSEC_ARTICLES__) return Promise.resolve(window.__NETSEC_ARTICLES__);
     if (articlesPromise) return articlesPromise;
-    articlesPromise = fetch(resolvePath('content/articles.json'))
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then((data) => {
-        const list = Array.isArray(data.articles) ? data.articles : [];
-        window.__NETSEC_ARTICLES__ = list;
-        return list;
-      })
-      .catch(() => {
-        window.__NETSEC_ARTICLES__ = [];
-        return [];
+
+    const staticFetch = fetch(resolvePath('content/articles.json'))
+      .then((res) => (res.ok ? res.json() : { articles: [] }))
+      .then((data) => (Array.isArray(data.articles) ? data.articles : []))
+      .catch(() => []);
+
+    const apiFetch =
+      window.NETSEC_API && window.NETSEC_API.isApiEnabled()
+        ? window.NETSEC_API.fetchLessons({ lang: getLang(), limit: 50 })
+            .then((res) => (Array.isArray(res.data) ? res.data.map(window.NETSEC_API.normalizeApiLesson) : []))
+            .catch(() => [])
+        : Promise.resolve([]);
+
+    articlesPromise = Promise.all([apiFetch, staticFetch]).then(([apiList, staticList]) => {
+      const seen = new Set();
+      const merged = [];
+      apiList.concat(staticList).forEach((item) => {
+        if (item && item.slug && !seen.has(item.slug)) {
+          seen.add(item.slug);
+          merged.push(item);
+        }
       });
+      window.__NETSEC_ARTICLES__ = merged;
+      return merged;
+    });
     return articlesPromise;
   }
 
@@ -537,6 +611,7 @@
     ensureModals();
     bindGlobalEvents();
     applyStaticTranslations(document);
+    loadCategories();
   }
 
   if (document.readyState === 'loading') {
@@ -547,6 +622,7 @@
 
   window.NETSEC_APP = {
     ICONS,
+    loadCategories,
     loadArticles,
     findCategory,
     findSubcategoryName,

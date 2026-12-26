@@ -124,6 +124,7 @@
     };
     draw();
     document.addEventListener('netsec:langchange', draw);
+    document.addEventListener('netsec:categoriesloaded', draw);
 
     const setExpanded = (v) => link.setAttribute('aria-expanded', v ? 'true' : 'false');
     wrap.addEventListener('mouseenter', () => setExpanded(true));

@@ -20,6 +20,9 @@
 
   function getArticleUrl(article) {
     if (!article || !article.slug) return resolvePath('articles/index.html');
+    if (article.source === 'api') {
+      return resolvePath('article/index.html?slug=' + encodeURIComponent(article.slug) + '&source=api');
+    }
     if (article.hasStaticPage) {
       return resolvePath('articles/' + article.slug + '/index.html');
     }
@@ -33,6 +36,8 @@
       km: 'រៀនបណ្តាញកុំព្យូទ័រ។ យល់ពីសន្តិសុខ។ ចែករំលែកចំណេះដឹង។'
     },
     siteUrl: 'https://ryranuth999-creator.github.io/NetSec-Knowledge',
+    // Auto-uses local PHP backend on localhost; set production URL (e.g., https://your-site.infinityfreeapp.com) when deployed
+    apiBaseUrl: /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ? 'http://127.0.0.1:8080' : '',
     author: {
       name: 'Nuth Kach',
       role: {
