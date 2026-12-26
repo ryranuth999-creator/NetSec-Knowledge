@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryranuth999-creator.github.io/NetSec-Knowledge/sitemap.xml

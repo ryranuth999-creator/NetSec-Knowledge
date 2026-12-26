@@ -1,0 +1,268 @@
+{
+  "articles": [
+    {
+      "slug": "osi-tcpip-model-explained",
+      "hasStaticPage": true,
+      "category": "networking",
+      "subcategory": "tcpip-osi-model",
+      "subcategories": ["networking-fundamentals", "tcpip-osi-model"],
+      "title": {
+        "en": "OSI & TCP/IP Models Explained: How Data Travels Across a Network",
+        "km": "ការពន្យល់ម៉ូដែល OSI និង TCP/IP៖ របៀបដែលទិន្នន័យធ្វើដំណើរលើបណ្តាញ"
+      },
+      "description": {
+        "en": "Understand all 7 OSI layers, TCP/IP encapsulation, PDUs, TCP vs UDP, and how to troubleshoot layer by layer using real CLI tools.",
+        "km": "ស្វែងយល់ពីស្រទាប់ទាំង ៧ នៃ OSI, TCP/IP encapsulation, PDUs, TCP និង UDP ព្រមទាំងវិធីដោះស្រាយបញ្ហាតាមស្រទាប់។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-20",
+      "readingTime": 8,
+      "difficulty": "beginner",
+      "featured": true,
+      "image": "assets/images/diagrams/osi-tcpip-stack.svg",
+      "tags": ["osi-model", "tcp-ip", "networking-fundamentals", "encapsulation"]
+    },
+    {
+      "slug": "subnetting-vlsm-complete-guide",
+      "hasStaticPage": true,
+      "category": "networking",
+      "subcategory": "subnetting-vlsm",
+      "subcategories": ["ipv4-ipv6", "subnetting-vlsm"],
+      "title": {
+        "en": "IPv4 Subnetting & VLSM Complete Practical Guide",
+        "km": "មគ្គុទ្ទេសក៍អនុវត្តពេញលេញអំពី IPv4 Subnetting និង VLSM"
+      },
+      "description": {
+        "en": "Master CIDR notation, fast block-size math, wildcard masks, and step-by-step VLSM allocation with a real campus addressing plan.",
+        "km": "ស្ទាត់ជំនាញ CIDR, វិធីគណនា block size លឿន, wildcard mask និងការបែងចែក VLSM ជាក់ស្តែង។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-18",
+      "readingTime": 10,
+      "difficulty": "beginner",
+      "featured": true,
+      "image": "assets/images/diagrams/vlsm-subnet-map.svg",
+      "tags": ["subnetting", "vlsm", "ipv4", "cidr"]
+    },
+    {
+      "slug": "vlan-trunking-inter-vlan-routing",
+      "hasStaticPage": true,
+      "category": "networking",
+      "subcategory": "vlan-trunking",
+      "subcategories": ["vlan-trunking", "cisco-mikrotik"],
+      "title": {
+        "en": "VLANs, 802.1Q Trunking & Inter-VLAN Routing (Cisco & MikroTik)",
+        "km": "VLAN, 802.1Q Trunking និង Inter-VLAN Routing (Cisco & MikroTik)"
+      },
+      "description": {
+        "en": "Design clean Layer 2 segmentation with IEEE 802.1Q trunks, secure native VLANs, and Router-on-a-Stick on both Cisco IOS and MikroTik RouterOS.",
+        "km": "រចនាការបែងចែក Layer 2 ជាមួយ 802.1Q trunk, native VLAN និង Router-on-a-Stick លើ Cisco និង MikroTik។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-15",
+      "readingTime": 9,
+      "difficulty": "intermediate",
+      "featured": true,
+      "image": "assets/images/diagrams/vlan-intervlan.svg",
+      "tags": ["vlan", "trunking", "cisco", "mikrotik"]
+    },
+    {
+      "slug": "ospf-single-multi-area-configuration",
+      "hasStaticPage": true,
+      "category": "networking",
+      "subcategory": "ospf-eigrp",
+      "subcategories": ["static-dynamic-routing", "ospf-eigrp"],
+      "title": {
+        "en": "OSPF Single-Area & Multi-Area Configuration Guide",
+        "km": "មគ្គុទ្ទេសក៍កំណត់ OSPF Single-Area និង Multi-Area"
+      },
+      "description": {
+        "en": "Learn link-state neighbors, DR/BDR election, Area 0 backbone design, reference bandwidth tuning, authentication, and verification commands.",
+        "km": "សិក្សាពី neighbor states, ការបោះឆ្នោត DR/BDR, Area 0 backbone, ការកែ bandwidth និងពាក្យបញ្ជាផ្ទៀងផ្ទាត់។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-12",
+      "readingTime": 10,
+      "difficulty": "intermediate",
+      "featured": false,
+      "image": "assets/images/diagrams/ospf-multi-area.svg",
+      "tags": ["ospf", "routing", "cisco", "area-0"]
+    },
+    {
+      "slug": "firewall-acl-nat-pat-fundamentals",
+      "hasStaticPage": true,
+      "category": "network-security",
+      "subcategory": "firewall",
+      "subcategories": ["firewall", "acl", "nat-pat", "network-segmentation"],
+      "title": {
+        "en": "Firewall Rules, Extended ACLs & NAT/PAT Fundamentals",
+        "km": "មូលដ្ឋានគ្រឹះ Firewall, Extended ACL និង NAT/PAT"
+      },
+      "description": {
+        "en": "Protect internal LANs and DMZ web servers with default-deny firewall policies, properly ordered ACLs, and outbound PAT overload.",
+        "km": "ការពារ LAN និង DMZ ដោយគោលនយោបាយ default-deny, លំដាប់ ACL ត្រឹមត្រូវ និង outbound PAT overload។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-10",
+      "readingTime": 9,
+      "difficulty": "intermediate",
+      "featured": true,
+      "image": "assets/images/diagrams/firewall-dmz-nat.svg",
+      "tags": ["firewall", "acl", "nat-pat", "dmz", "network-security"]
+    },
+    {
+      "slug": "ipsec-site-to-site-vpn-guide",
+      "hasStaticPage": true,
+      "category": "network-security",
+      "subcategory": "vpn-ipsec",
+      "subcategories": ["vpn-ipsec", "encryption-cryptography"],
+      "title": {
+        "en": "Site-to-Site IPsec VPN with IKEv2: Step-by-Step Configuration",
+        "km": "ការកំណត់ Site-to-Site IPsec VPN ជាមួយ IKEv2 មួយជំហានម្តងៗ"
+      },
+      "description": {
+        "en": "Understand Phase 1/2 IPsec negotiation, AES-256-GCM encryption, NAT exemption rules, and full Cisco IOS tunnel verification.",
+        "km": "ស្វែងយល់ពី Phase 1/2 IPsec, AES-256-GCM, NAT exemption និងការផ្ទៀងផ្ទាត់ tunnel លើ Cisco IOS។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-08",
+      "readingTime": 11,
+      "difficulty": "advanced",
+      "featured": false,
+      "image": "assets/images/diagrams/ipsec-vpn-tunnel.svg",
+      "tags": ["vpn", "ipsec", "ikev2", "cryptography"]
+    },
+    {
+      "slug": "cia-triad-encryption-fundamentals",
+      "hasStaticPage": true,
+      "category": "general-security",
+      "subcategory": "cia-triad",
+      "subcategories": ["cybersecurity-fundamentals", "cia-triad", "encryption-cryptography", "authn-authz"],
+      "title": {
+        "en": "The CIA Triad, Encryption & Authentication Fundamentals",
+        "km": "ត្រីកោណ CIA Triad, Encryption និងមូលដ្ឋានគ្រឹះ Authentication"
+      },
+      "description": {
+        "en": "A practical guide to Confidentiality, Integrity, and Availability, symmetric vs asymmetric encryption, hashing, and MFA defenses.",
+        "km": "មេរៀនជាក់ស្តែងអំពី Confidentiality, Integrity, Availability, ការអ៊ីនគ្រីប, hashing និង MFA។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-05",
+      "readingTime": 7,
+      "difficulty": "beginner",
+      "featured": true,
+      "image": "assets/images/cover-crypto.svg",
+      "tags": ["cia-triad", "cryptography", "security-fundamentals", "mfa"]
+    },
+    {
+      "slug": "soc-fundamentals-siem-log-analysis",
+      "hasStaticPage": true,
+      "category": "security-operations",
+      "subcategory": "soc-fundamentals",
+      "subcategories": ["soc-fundamentals", "siem", "log-analysis", "incident-response"],
+      "title": {
+        "en": "SOC Fundamentals: SIEM Pipelines, Log Analysis & Triage",
+        "km": "មូលដ្ឋានគ្រឹះ SOC៖ SIEM, ការវិភាគ Log និងការឆ្លើយតប Alert"
+      },
+      "description": {
+        "en": "Learn how Tier 1–3 SOC analysts ingest logs, spot SSH and Windows brute-force patterns, map alerts to MITRE ATT&CK, and escalate incidents.",
+        "km": "ស្វែងយល់ពីរបៀបដែលអ្នកវិភាគ SOC ប្រមូល log, រកឃើញ brute-force, ផ្គូផ្គង MITRE ATT&CK និងឆ្លើយតបឧបទ្ទវហេតុ។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-12-02",
+      "readingTime": 9,
+      "difficulty": "intermediate",
+      "featured": true,
+      "image": "assets/images/cover-soc.jpg",
+      "tags": ["soc", "siem", "log-analysis", "incident-response"]
+    },
+    {
+      "slug": "wazuh-siem-home-lab-deployment",
+      "hasStaticPage": true,
+      "category": "practical-labs",
+      "subcategory": "wazuh-home-lab",
+      "subcategories": ["wazuh", "wazuh-home-lab", "sec-monitoring"],
+      "title": {
+        "en": "Building a Wazuh SIEM Home Lab from Scratch",
+        "km": "ការបង្កើត Wazuh SIEM Home Lab ចាប់ពីដំបូង"
+      },
+      "description": {
+        "en": "Deploy Wazuh Manager, Indexer, and Dashboard, enroll Ubuntu & Windows agents, write a custom XML rule, and simulate an SSH alert.",
+        "km": "ដំឡើង Wazuh Manager, Indexer និង Dashboard, ភ្ជាប់ agents, សរសេរ XML rule និងសាកល្បង SSH alert។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-11-28",
+      "readingTime": 12,
+      "difficulty": "intermediate",
+      "featured": false,
+      "image": "assets/images/diagrams/wazuh-soc-lab.svg",
+      "tags": ["wazuh", "siem", "home-lab", "soc"]
+    },
+    {
+      "slug": "cisco-packet-tracer-campus-network-lab",
+      "hasStaticPage": true,
+      "category": "practical-labs",
+      "subcategory": "packet-tracer",
+      "subcategories": ["packet-tracer", "network-troubleshooting", "stp-etherchannel", "dhcp-dns"],
+      "title": {
+        "en": "Cisco Packet Tracer Lab: Small Campus Network Design",
+        "km": "មន្ទីរពិសោធន៍ Cisco Packet Tracer៖ រចនាបណ្តាញ Campus ខ្នាតតូច"
+      },
+      "description": {
+        "en": "Build a complete multi-VLAN campus lab with LACP EtherChannel, RSTP root tuning, DHCP relay, Router-on-a-Stick, and troubleshooting checks.",
+        "km": "បង្កើត Campus Lab ពេញលេញជាមួយ VLAN, LACP EtherChannel, RSTP, DHCP relay និងវិធីដោះស្រាយបញ្ហា។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-11-24",
+      "readingTime": 10,
+      "difficulty": "beginner",
+      "featured": false,
+      "image": "assets/images/cover-labs.svg",
+      "tags": ["packet-tracer", "lab", "vlan", "dhcp", "troubleshooting"]
+    },
+    {
+      "slug": "linux-server-hardening-essentials",
+      "hasStaticPage": true,
+      "category": "practical-labs",
+      "subcategory": "linux-security",
+      "subcategories": ["linux-security", "network-hardening", "password-security"],
+      "title": {
+        "en": "Linux Server Hardening Essentials: SSH, UFW & Fail2ban",
+        "km": "ការពង្រឹងសន្តិសុខ Linux Server៖ SSH, UFW និង Fail2ban"
+      },
+      "description": {
+        "en": "A repeatable checklist to harden Ubuntu servers: SSH key-only access, least-privilege UFW firewalling, fail2ban jails, and unattended upgrades.",
+        "km": "បញ្ជីត្រួតពិនិត្យសម្រាប់ការពារ Ubuntu server៖ SSH key-only, UFW, fail2ban និង automatic updates។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-11-20",
+      "readingTime": 8,
+      "difficulty": "beginner",
+      "featured": false,
+      "image": "assets/images/cover-security.jpg",
+      "tags": ["linux", "hardening", "ssh", "ufw", "fail2ban"]
+    },
+    {
+      "slug": "essential-networking-linux-commands-cheatsheet",
+      "hasStaticPage": true,
+      "category": "tools-resources",
+      "subcategory": "cheat-sheets",
+      "subcategories": ["linux-commands", "networking-commands", "security-tools", "cheat-sheets"],
+      "title": {
+        "en": "Essential Networking & Linux CLI Commands Cheat Sheet",
+        "km": "សន្លឹកពាក្យបញ្ជា Networking និង Linux CLI សំខាន់ៗ"
+      },
+      "description": {
+        "en": "One clean reference page combining everyday Linux diagnostics, Cisco IOS show commands, MikroTik CLI checks, and safe packet inspection.",
+        "km": "ទំព័រសង្ខេបរួមបញ្ចូលពាក្យបញ្ជា Linux, Cisco IOS, MikroTik និងការពិនិត្យ packet។"
+      },
+      "author": "Nuth Kach",
+      "date": "2026-11-16",
+      "readingTime": 6,
+      "difficulty": "beginner",
+      "featured": false,
+      "image": "assets/images/cover-tools.svg",
+      "tags": ["linux-commands", "networking-commands", "cheat-sheet", "cisco", "mikrotik"]
+    }
+  ]
+}

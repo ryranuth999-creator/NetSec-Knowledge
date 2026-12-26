@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — NetSec Knowledge</title>
+  <meta name="description" content="Get in touch with NetSec Knowledge to suggest topics, report CLI errata, or collaborate on networking and cybersecurity labs.">
+  <meta property="og:title" content="Contact — NetSec Knowledge">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryranuth999-creator.github.io/NetSec-Knowledge/contact/">
+  <link rel="canonical" href="https://ryranuth999-creator.github.io/NetSec-Knowledge/contact/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5L35 11v18L20 37.5 5 29V11z' fill='%230b1630' stroke='%2322d3ee' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+</head>
+<body data-page="contact">
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero bg-grid">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="contact.eyebrow">Get in Touch</span>
+        <h1 data-i18n="contact.title">Contact &amp; Collaboration</h1>
+        <p data-i18n="contact.desc">Have a topic request, found a typo in a CLI command, or want to share a lab topology? Reach out using any channel below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <h2 style="margin-bottom:0.5rem;" data-i18n="contact.directTitle">Direct Channels</h2>
+            <p style="font-size:0.88rem;margin-bottom:1.5rem;" data-i18n="contact.directNote">Update these placeholder URLs in assets/js/config.js before publishing your live site.</p>
+            <div style="display:flex;flex-direction:column;gap:14px;" id="contact-channels-host"></div>
+          </div>
+
+          <div class="contact-form-card">
+            <h2 style="margin-bottom:0.4rem;" data-i18n="contact.formTitle">Compose a Message</h2>
+            <p style="font-size:0.88rem;margin-bottom:1.5rem;" data-i18n="contact.formNote">This site is 100% static (no backend server). Validate your message here, then open it in your email app or copy it to clipboard.</p>
+
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="cf-name" data-i18n="contact.name">Your Name</label>
+                <input type="text" id="cf-name" class="input" required placeholder="Alex Sok">
+                <span class="field-error" id="err-name"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="cf-email" data-i18n="contact.email">Email Address</label>
+                <input type="email" id="cf-email" class="input" required placeholder="you@example.com">
+                <span class="field-error" id="err-email"></span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="cf-topic" data-i18n="contact.topic">Topic</label>
+                <select id="cf-topic" class="select">
+                  <option value="General Question" data-i18n="contact.topicGeneral">General Question</option>
+                  <option value="Article Request" data-i18n="contact.topicArticle">Article / Topic Request</option>
+                  <option value="Technical Correction" data-i18n="contact.topicCorrection">Technical Correction / Errata</option>
+                  <option value="Lab Collaboration" data-i18n="contact.topicCollab">Lab Collaboration</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="cf-message" data-i18n="contact.message">Message</label>
+                <textarea id="cf-message" class="textarea" required placeholder="Tell us about your question, lab idea, or suggested update..."></textarea>
+                <span class="field-error" id="err-message"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="contact.sendMailto">Open in Email App</button>
+                <button type="button" class="btn btn-secondary" id="contact-copy-btn" data-i18n="contact.copyMessage">Copy Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="max-width:860px;">
+        <h2 style="margin-bottom:1.5rem;" data-i18n="contact.faqTitle">Frequently Asked Questions</h2>
+        <div class="accordion" id="contact-faq-host"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/markdown.js"></script>
+  <script src="../assets/js/calculator.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/pages.js"></script>
+  <script src="../assets/js/motion.js"></script>
+</body>
+</html>

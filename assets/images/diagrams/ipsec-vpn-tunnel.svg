@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="Site-to-Site IPsec VPN Tunnel Architecture">
+  <rect width="920" height="380" fill="#050b1a"/>
+  <text x="460" y="34" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="17" font-weight="700">Site-to-Site IPsec VPN Tunnel (IKEv2 + ESP AES-256-GCM)</text>
+
+  <!-- Encrypted Tunnel Pipe -->
+  <rect x="260" y="156" width="400" height="68" rx="34" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="10 6"/>
+  <text x="460" y="185" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">ENCRYPTED IPsec ESP TUNNEL</text>
+  <text x="460" y="206" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">UDP 500 / 4500 · NAT Exemption Enabled</text>
+
+  <!-- HQ Site -->
+  <g transform="translate(150 190)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-110" y="-82" width="220" height="164" rx="12" fill="#0c1f44" stroke="#3b82f6" stroke-width="2"/>
+    <text x="0" y="-50" fill="#93c5fd" font-size="14" font-weight="700">HQ SITE</text>
+    <rect x="-86" y="-30" width="172" height="44" rx="7" fill="#07132b" stroke="#22d3ee" stroke-opacity="0.5"/>
+    <text x="0" y="-4" fill="#f1f5f9" font-size="12">LAN: 10.10.0.0/24</text>
+    <text x="0" y="42" fill="#67e8f9" font-size="11">Peer: 198.51.100.1</text>
+    <text x="0" y="64" fill="#94a3b8" font-size="10">GW: R-HQ</text>
+  </g>
+
+  <!-- Branch Site -->
+  <g transform="translate(770 190)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-110" y="-82" width="220" height="164" rx="12" fill="#0c2627" stroke="#10b981" stroke-width="2"/>
+    <text x="0" y="-50" fill="#6ee7b7" font-size="14" font-weight="700">BRANCH SITE</text>
+    <rect x="-86" y="-30" width="172" height="44" rx="7" fill="#07132b" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="0" y="-4" fill="#f1f5f9" font-size="12">LAN: 10.20.0.0/24</text>
+    <text x="0" y="42" fill="#6ee7b7" font-size="11">Peer: 203.0.113.2</text>
+    <text x="0" y="64" fill="#94a3b8" font-size="10">GW: R-BRANCH</text>
+  </g>
+
+  <text x="460" y="294" text-anchor="middle" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="13">Phase 1 (IKEv2): Mutual Auth + DH Group 14/19 · Phase 2 (ESP): Confidentiality, Integrity &amp; PFS</text>
+</svg>

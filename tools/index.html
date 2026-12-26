@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools &amp; Resources — NetSec Knowledge</title>
+  <meta name="description" content="Linux, Cisco, MikroTik & security CLI cheat sheets, offline IPv4 Subnet & VLSM Calculator, baseline config examples, and vetted study links.">
+  <meta property="og:title" content="Tools & Resources — NetSec Knowledge">
+  <meta property="og:description" content="Copy-ready IT command cheat sheets, interactive IPv4 subnetting calculator, and security configuration examples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryranuth999-creator.github.io/NetSec-Knowledge/tools/">
+  <link rel="canonical" href="https://ryranuth999-creator.github.io/NetSec-Knowledge/tools/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5L35 11v18L20 37.5 5 29V11z' fill='%230b1630' stroke='%2322d3ee' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+</head>
+<body data-page="tools">
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero bg-grid">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="tools.eyebrow">Field Kit</span>
+        <h1 data-i18n="tools.title">Tools &amp; Technical Resources</h1>
+        <p data-i18n="tools.desc">Copy-ready Linux, Cisco, MikroTik, and security cheat sheets, a live IPv4 Subnet &amp; VLSM Calculator, baseline configs, and curated study links.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="tool-tabs-wrap">
+          <div class="tab-bar" role="tablist" style="border-radius:var(--radius-md);border:1px solid var(--border-subtle);padding:6px;">
+            <button type="button" class="tab-btn active" role="tab" data-tool-tab="cheatsheets" data-i18n="tools.tabCheat">Command Cheat Sheets</button>
+            <button type="button" class="tab-btn" role="tab" data-tool-tab="calculator" data-i18n="tools.tabCalc">IPv4 Subnet Calculator</button>
+            <button type="button" class="tab-btn" role="tab" data-tool-tab="configs" data-i18n="tools.tabConfigs">Config Examples</button>
+            <button type="button" class="tab-btn" role="tab" data-tool-tab="resources" data-i18n="tools.tabResources">Learning Resources</button>
+          </div>
+        </div>
+
+        <!-- Cheat Sheets Tab -->
+        <div class="tool-panel active" data-tool-panel="cheatsheets">
+          <div class="search-input-wrap" style="max-width:460px;margin-bottom:2rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="cmd-search-input" class="input" data-i18n-placeholder="tools.searchCmds" placeholder="Filter commands (e.g., tcpdump, ospf, ufw)...">
+          </div>
+          <div id="cheat-sheets-host"></div>
+        </div>
+
+        <!-- IPv4 Subnet & VLSM Calculator Tab -->
+        <div class="tool-panel" data-tool-panel="calculator">
+          <div class="calc-card" style="margin-bottom:2rem;">
+            <h2 style="margin-bottom:0.4rem;" data-i18n="tools.calcTitle">IPv4 CIDR &amp; Subnet Calculator</h2>
+            <p style="margin-bottom:1.5rem;" data-i18n="tools.calcDesc">Compute network/broadcast addresses, wildcard masks, usable host ranges, and binary network/host bits completely offline in your browser.</p>
+
+            <form class="calc-inputs" id="subnet-calc-form">
+              <div class="field-group">
+                <label class="field-label" for="calc-ip-input" data-i18n="tools.calcIp">IPv4 Address</label>
+                <input type="text" id="calc-ip-input" class="input" value="192.168.10.25" placeholder="192.168.10.25" style="font-family:var(--font-mono);">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-prefix-input" data-i18n="tools.calcPrefix">CIDR Prefix (/)</label>
+                <input type="number" id="calc-prefix-input" class="input" min="0" max="32" value="26" style="font-family:var(--font-mono);">
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="tools.calcBtn">Calculate</button>
+            </form>
+
+            <div id="subnet-calc-output"></div>
+          </div>
+
+          <div class="calc-card">
+            <h2 style="margin-bottom:0.4rem;" data-i18n="tools.vlsmTitle">Quick VLSM Subnet Allocator</h2>
+            <p style="margin-bottom:1.5rem;" data-i18n="tools.vlsmDesc">Enter a base CIDR block and comma-separated host requirements (e.g., 50, 25, 10, 2) to generate optimal variable-length subnets.</p>
+
+            <form class="calc-inputs" id="vlsm-form">
+              <div class="field-group">
+                <label class="field-label" for="vlsm-base-input" data-i18n="tools.vlsmBase">Base Network (CIDR)</label>
+                <input type="text" id="vlsm-base-input" class="input" value="192.168.10.0/24" style="font-family:var(--font-mono);">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="vlsm-hosts-input" data-i18n="tools.vlsmHosts">Host Counts (comma-separated)</label>
+                <input type="text" id="vlsm-hosts-input" class="input" value="100, 50, 20, 2" style="font-family:var(--font-mono);">
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="tools.vlsmBtn">Allocate VLSM</button>
+            </form>
+
+            <div id="vlsm-output"></div>
+          </div>
+        </div>
+
+        <!-- Config Examples Tab -->
+        <div class="tool-panel" data-tool-panel="configs">
+          <div id="config-examples-host"></div>
+        </div>
+
+        <!-- Learning Resources Tab -->
+        <div class="tool-panel" data-tool-panel="resources">
+          <div id="learning-resources-host"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/markdown.js"></script>
+  <script src="../assets/js/calculator.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/pages.js"></script>
+  <script src="../assets/js/motion.js"></script>
+</body>
+</html>

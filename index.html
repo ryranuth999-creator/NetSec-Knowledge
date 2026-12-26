@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-root=".">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetSec Knowledge — Learn Networking. Understand Security. Share Knowledge.</title>
+  <meta name="description" content="Practical bilingual (English & Khmer) technical guides covering Computer Networking, Network Security, General Cybersecurity, SOC/SIEM, Wazuh Home Labs, and IT tools.">
+  <meta property="og:title" content="NetSec Knowledge — Learn Networking. Understand Security. Share Knowledge.">
+  <meta property="og:description" content="Static technical knowledge base with Markdown tutorials, topology diagrams, syntax-highlighted Cisco/MikroTik/Linux configs, and hands-on security labs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ryranuth999-creator.github.io/NetSec-Knowledge/">
+  <meta property="og:image" content="https://ryranuth999-creator.github.io/NetSec-Knowledge/assets/images/cover-security.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ryranuth999-creator.github.io/NetSec-Knowledge/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5L35 11v18L20 37.5 5 29V11z' fill='%230b1630' stroke='%2322d3ee' stroke-width='3'/%3E%3Cpath d='M20 12l6 3v5c0 4-2.6 6.8-6 8-3.4-1.2-6-4-6-8v-5z' fill='%2322d3ee' fill-opacity='0.3' stroke='%2367e8f9' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/variables.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="stylesheet" href="./assets/css/motion.css">
+  <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion');</script>
+</head>
+<body data-page="home">
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to main content</a>
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero bg-grid">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-grid fade-up">
+          <div>
+            <span class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="home.eyebrow">Open Technical Knowledge Base · EN &amp; ខ្មែរ</span></span>
+            <h1><span data-i18n="home.heroTitleA">Master </span><span class="text-gradient" data-i18n="home.heroTitleB">Networking &amp; Cybersecurity</span></h1>
+            <p class="hero-tagline">Learn Networking. Understand Security. Share Knowledge.</p>
+            <p class="hero-desc" data-i18n="home.heroDesc">Clear, hands-on guides covering enterprise routing, firewalls, VPNs, SOC operations, Wazuh SIEM labs, and everyday CLI workflows — written for learners and practitioners.</p>
+
+            <form class="hero-search" id="hero-search-form" role="search">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="hero-search-input" class="input" data-i18n-placeholder="home.searchPlaceholder" placeholder="Search VLAN, OSPF, IPsec, Wazuh, subnetting...">
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="home.searchBtn">Search</button>
+            </form>
+
+            <div class="hero-ctas">
+              <a href="./articles/index.html" class="btn btn-primary" data-i18n="home.ctaArticles">Explore Articles</a>
+              <a href="./labs/index.html" class="btn btn-secondary" data-i18n="home.ctaLabs">Practical Labs</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="./assets/images/hero-topology.svg" alt="Enterprise Network Security and SOC Topology Diagram" data-lightbox="true" data-caption="NetSec Knowledge — Core Firewall, Routing & SOC Architecture">
+            <div class="hero-visual-caption">
+              <span class="term-line" aria-hidden="true"><span class="term-prompt">$</span><span id="hero-typed"></span><span class="term-caret"></span></span>
+              <span style="color:var(--accent-cyan);" data-i18n="home.visualStatus">STATIC · ZERO BACKEND</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-strip fade-up">
+          <div class="stat-item"><span class="stat-value" id="stat-articles">12</span><span class="stat-label" data-i18n="home.statArticles">Technical Guides</span></div>
+          <div class="stat-item"><span class="stat-value" id="stat-topics">48</span><span class="stat-label" data-i18n="home.statTopics">Curriculum Topics</span></div>
+          <div class="stat-item"><span class="stat-value" id="stat-labs">6</span><span class="stat-label" data-i18n="home.statLabs">Topology Labs</span></div>
+          <div class="stat-item"><span class="stat-value" id="stat-langs">2</span><span class="stat-label" data-i18n="home.statLangs">Languages (EN / KM)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Core Knowledge Domains -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="section-eyebrow" data-i18n="home.domainsEyebrow">Knowledge Domains</span>
+            <h2 data-i18n="home.domainsTitle">Structured Learning Paths</h2>
+            <p class="section-desc" data-i18n="home.domainsDesc">Six core domains organized from networking fundamentals through real-world security operations and hands-on lab environments.</p>
+          </div>
+          <a href="./categories/index.html" class="btn btn-secondary btn-sm" data-i18n="common.viewAll">View All</a>
+        </div>
+        <div class="grid-3" id="home-domains-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Technical Articles -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="section-eyebrow" data-i18n="home.featuredEyebrow">Featured &amp; Latest</span>
+            <h2 data-i18n="home.featuredTitle">Technical Articles</h2>
+            <p class="section-desc" data-i18n="home.featuredDesc">Practical, Markdown-authored tutorials with topology diagrams, syntax-highlighted configs, and verification steps.</p>
+          </div>
+          <a href="./articles/index.html" class="btn btn-secondary btn-sm" data-i18n="common.viewAll">View All</a>
+        </div>
+        <div class="grid-3" id="home-featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="section-eyebrow" data-i18n="home.latestEyebrow">Just Published</span>
+            <h2 data-i18n="home.latestTitle">Latest Articles</h2>
+            <p class="section-desc" data-i18n="home.latestDesc">The newest guides added to the library, in publication order.</p>
+          </div>
+          <a href="./articles/index.html" class="btn btn-secondary btn-sm" data-i18n="common.viewAll">View All</a>
+        </div>
+        <div class="latest-list" id="home-latest-list"></div>
+      </div>
+    </section>
+
+    <!-- Practical Lab Blueprints -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="section-eyebrow" data-i18n="home.labsEyebrow">Hands-On Practice</span>
+            <h2 data-i18n="home.labsTitle">Practical Lab Blueprints</h2>
+            <p class="section-desc" data-i18n="home.labsDesc">Build skills safely using Cisco Packet Tracer, GNS3, EVE-NG, Linux VMs, and Wazuh home labs.</p>
+          </div>
+          <a href="./labs/index.html" class="btn btn-secondary btn-sm" data-i18n="common.viewAll">View All</a>
+        </div>
+        <div class="grid-3" id="home-labs-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick CLI Strip -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <span class="section-eyebrow" data-i18n="home.cliEyebrow">Quick Reference</span>
+            <h2 data-i18n="home.cliTitle">Everyday CLI Commands</h2>
+            <p class="section-desc" data-i18n="home.cliDesc">Switch tabs and copy essential diagnostic commands for Cisco IOS, MikroTik RouterOS, Linux, and Wazuh.</p>
+          </div>
+          <a href="./tools/index.html" class="btn btn-secondary btn-sm" data-i18n="common.explore">Explore</a>
+        </div>
+        <div class="cli-panel">
+          <div class="tab-bar" id="home-cli-tabs" role="tablist"></div>
+          <div id="home-cli-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools CTA Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 data-i18n="home.ctaBannerTitle">Want to build your own subnet plan fast?</h2>
+            <p data-i18n="home.ctaBannerDesc">Try our built-in zero-backend IPv4 Subnet Calculator, command cheat sheets, and baseline security configs in Tools &amp; Resources.</p>
+          </div>
+          <a href="./tools/index.html#calculator" class="btn btn-primary" data-i18n="home.ctaBannerBtn">Open Tools &amp; Resources</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/i18n.js"></script>
+  <script src="./assets/js/markdown.js"></script>
+  <script src="./assets/js/calculator.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/pages.js"></script>
+  <script src="./assets/js/motion.js"></script>
+</body>
+</html>

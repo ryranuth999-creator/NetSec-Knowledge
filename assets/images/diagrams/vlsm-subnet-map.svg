@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="VLSM Subnet Allocation Diagram for 192.168.10.0/24">
+  <rect width="920" height="380" fill="#050b1a"/>
+  <text x="460" y="38" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="18" font-weight="700">VLSM Allocation Blueprint — Base Block: 192.168.10.0/24 (256 IPs)</text>
+
+  <!-- Proportional visual bar -->
+  <g transform="translate(50 76)">
+    <rect x="0" y="0" width="410" height="106" rx="8" fill="#0e2c5c" stroke="#22d3ee" stroke-width="2"/>
+    <text x="205" y="34" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">Staff LAN · /25</text>
+    <text x="205" y="58" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="13">192.168.10.0/25</text>
+    <text x="205" y="80" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">126 usable (.1 – .126) · 128 IPs</text>
+
+    <rect x="416" y="0" width="202" height="106" rx="8" fill="#0d2650" stroke="#3b82f6" stroke-width="2"/>
+    <text x="517" y="34" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">Servers · /26</text>
+    <text x="517" y="58" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="12">.128/26</text>
+    <text x="517" y="80" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">62 usable (.129–.190)</text>
+
+    <rect x="624" y="0" width="100" height="106" rx="8" fill="#0d293e" stroke="#10b981" stroke-width="2"/>
+    <text x="674" y="34" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">Mgmt /27</text>
+    <text x="674" y="58" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="11">.192/27</text>
+    <text x="674" y="80" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">30 usable</text>
+
+    <rect x="730" y="0" width="90" height="106" rx="8" fill="#182236" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="775" y="42" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Spare</text>
+    <text x="775" y="64" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">.224–.255</text>
+    <text x="775" y="82" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">32 IPs</text>
+  </g>
+
+  <!-- Summary Cards -->
+  <g transform="translate(50 220)" font-family="JetBrains Mono, monospace">
+    <rect x="0" y="0" width="256" height="118" rx="10" fill="#0a1732" stroke="#22d3ee" stroke-opacity="0.45"/>
+    <text x="18" y="28" fill="#22d3ee" font-size="13" font-weight="700">Step 1 · Largest First</text>
+    <text x="18" y="54" fill="#cbd5e1" font-size="12">Need 100 hosts → 2⁷ − 2 = 126</text>
+    <text x="18" y="76" fill="#94a3b8" font-size="12">Mask: 255.255.255.128 (/25)</text>
+    <text x="18" y="98" fill="#94a3b8" font-size="12">Broadcast: 192.168.10.127</text>
+
+    <rect x="282" y="0" width="256" height="118" rx="10" fill="#0a1732" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <text x="300" y="28" fill="#60a5fa" font-size="13" font-weight="700">Step 2 · Next Largest</text>
+    <text x="300" y="54" fill="#cbd5e1" font-size="12">Need 50 hosts → 2⁶ − 2 = 62</text>
+    <text x="300" y="76" fill="#94a3b8" font-size="12">Mask: 255.255.255.192 (/26)</text>
+    <text x="300" y="98" fill="#94a3b8" font-size="12">Broadcast: 192.168.10.191</text>
+
+    <rect x="564" y="0" width="256" height="118" rx="10" fill="#0a1732" stroke="#10b981" stroke-opacity="0.45"/>
+    <text x="582" y="28" fill="#6ee7b7" font-size="13" font-weight="700">Step 3 · Mgmt &amp; WAN</text>
+    <text x="582" y="54" fill="#cbd5e1" font-size="12">Need 20 hosts → 2⁵ − 2 = 30</text>
+    <text x="582" y="76" fill="#94a3b8" font-size="12">Mask: 255.255.255.224 (/27)</text>
+    <text x="582" y="98" fill="#94a3b8" font-size="12">WAN P2P: /30 inside .224/27</text>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-label="Perimeter Firewall, DMZ, Internal LAN and NAT/PAT Architecture">
+  <rect width="920" height="430" fill="#050b1a"/>
+  <text x="460" y="34" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="17" font-weight="700">Perimeter Firewall, DMZ Segmentation &amp; NAT/PAT Architecture</text>
+
+  <!-- WAN -->
+  <g transform="translate(135 225)">
+    <rect x="-85" y="-58" width="170" height="116" rx="14" fill="#23121a" stroke="#f43f5e" stroke-width="2"/>
+    <text x="0" y="-22" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">UNTRUSTED WAN</text>
+    <text x="0" y="4" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="12">Internet</text>
+    <text x="0" y="28" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11">Public: 203.0.113.10</text>
+  </g>
+
+  <!-- Firewall Center -->
+  <g transform="translate(460 225)">
+    <rect x="-105" y="-92" width="210" height="184" rx="14" fill="#0e2550" stroke="#22d3ee" stroke-width="2.5"/>
+    <text x="0" y="-54" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">EDGE FIREWALL</text>
+    <text x="0" y="-28" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="12">Stateful Policy · ACL</text>
+    <rect x="-78" y="-8" width="156" height="32" rx="6" fill="#07132b" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="0" y="13" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">PAT Overload Outbound</text>
+    <rect x="-78" y="36" width="156" height="32" rx="6" fill="#07132b" stroke="#f43f5e" stroke-opacity="0.5"/>
+    <text x="0" y="57" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">Default Policy: DENY</text>
+  </g>
+
+  <!-- DMZ Top -->
+  <g transform="translate(765 130)">
+    <rect x="-105" y="-52" width="210" height="104" rx="12" fill="#231c0e" stroke="#f59e0b" stroke-width="2"/>
+    <text x="0" y="-22" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">DMZ ZONE (VLAN 50)</text>
+    <text x="0" y="2" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="11">172.16.50.0/24</text>
+    <text x="0" y="24" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Web (443) · Reverse Proxy</text>
+  </g>
+
+  <!-- LAN Bottom -->
+  <g transform="translate(765 320)">
+    <rect x="-105" y="-52" width="210" height="104" rx="12" fill="#0b282b" stroke="#10b981" stroke-width="2"/>
+    <text x="0" y="-22" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">TRUSTED LAN</text>
+    <text x="0" y="2" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="11">10.10.10.0/24</text>
+    <text x="0" y="24" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Staff PCs · DB · AD</text>
+  </g>
+
+  <!-- Links -->
+  <line x1="220" y1="225" x2="355" y2="225" stroke="#f43f5e" stroke-width="3"/>
+  <path d="M565 188 L660 130" stroke="#f59e0b" stroke-width="2.6" fill="none"/>
+  <path d="M565 262 L660 320" stroke="#10b981" stroke-width="2.6" fill="none"/>
+  <text x="288" y="210" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="10">DNAT 443</text>
+  <text x="615" y="142" text-anchor="middle" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="10">Allow 443</text>
+  <text x="602" y="314" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">PAT Out</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="CIA Triad Security Model Diagram">
+  <rect width="920" height="380" fill="#050b1a"/>
+  <text x="460" y="34" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="17" font-weight="700">The CIA Triad — Core Controls of Information Security</text>
+
+  <polygon points="460,82 650,305 270,305" fill="#22d3ee" fill-opacity="0.06" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="460" cy="228" r="46" fill="#0b1836" stroke="#22d3ee" stroke-width="2"/>
+  <text x="460" y="224" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">DATA</text>
+  <text x="460" y="241" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Protection</text>
+
+  <g font-family="Inter, sans-serif">
+    <rect x="330" y="54" width="260" height="72" rx="10" fill="#0d2247" stroke="#22d3ee" stroke-width="2"/>
+    <text x="460" y="81" text-anchor="middle" fill="#67e8f9" font-size="15" font-weight="700">CONFIDENTIALITY</text>
+    <text x="460" y="106" text-anchor="middle" fill="#cbd5e1" font-size="12">AES-256 · TLS 1.3 · RBAC · MFA</text>
+
+    <rect x="75" y="268" width="260" height="72" rx="10" fill="#0d2247" stroke="#3b82f6" stroke-width="2"/>
+    <text x="205" y="295" text-anchor="middle" fill="#93c5fd" font-size="15" font-weight="700">INTEGRITY</text>
+    <text x="205" y="320" text-anchor="middle" fill="#cbd5e1" font-size="12">SHA-256 · Digital Signatures · FIM</text>
+
+    <rect x="585" y="268" width="260" height="72" rx="10" fill="#0c2627" stroke="#10b981" stroke-width="2"/>
+    <text x="715" y="295" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">AVAILABILITY</text>
+    <text x="715" y="320" text-anchor="middle" fill="#cbd5e1" font-size="12">Redundancy · Backups · DDoS Defense</text>
+  </g>
+</svg>

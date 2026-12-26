@@ -1,0 +1,429 @@
+/* ==========================================================================
+   NetSec Knowledge — Motion layer
+   Rules: animate transform / opacity / translate / scale only.
+          Everything gated by html.js-motion (absent when the user prefers
+          reduced motion or if motion.js fails) so content is never hidden.
+   ========================================================================== */
+
+/* Pause everything when the tab is hidden */
+html.is-hidden *,
+html.is-hidden *::before,
+html.is-hidden *::after { animation-play-state: paused !important; }
+
+/* --------------------------------------------------------------------------
+   1. HERO
+   -------------------------------------------------------------------------- */
+.hero > .container { position: relative; z-index: 1; }
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Slowly drifting gradient field (GPU transform, no repaint of gradients) */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 18% 30%, rgba(6, 182, 212, 0.16), transparent 70%),
+    radial-gradient(36% 46% at 82% 62%, rgba(37, 99, 235, 0.16), transparent 70%);
+  animation: glowDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes glowDrift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1); }
+  to   { transform: translate3d(3%, 2%, 0) scale(1.1); }
+}
+
+.hero.is-offscreen::before,
+.hero.is-offscreen .hero-visual::after { animation-play-state: paused; }
+
+/* Staggered headline entrance */
+html.js-motion .hero .fade-up { animation: none; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes heroVisualIn {
+  from { opacity: 0; transform: translate3d(28px, 0, 0) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+html.js-motion .hero-grid > div:first-child > * {
+  animation: heroIn 0.8s var(--ease-out) both;
+}
+html.js-motion .hero-grid > div:first-child > :nth-child(1) { animation-delay: 0.05s; }
+html.js-motion .hero-grid > div:first-child > :nth-child(2) { animation-delay: 0.14s; }
+html.js-motion .hero-grid > div:first-child > :nth-child(3) { animation-delay: 0.24s; }
+html.js-motion .hero-grid > div:first-child > :nth-child(4) { animation-delay: 0.32s; }
+html.js-motion .hero-grid > div:first-child > :nth-child(5) { animation-delay: 0.4s; }
+html.js-motion .hero-grid > div:first-child > :nth-child(6) { animation-delay: 0.48s; }
+html.js-motion .hero-visual { animation: heroVisualIn 1s 0.2s var(--ease-out) both; }
+html.js-motion .stats-strip { animation: heroIn 0.8s 0.55s var(--ease-out) both; }
+
+/* Pulse on the live dot */
+.pulse-dot { position: relative; }
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  animation: dotPing 2.4s ease-out infinite;
+}
+@keyframes dotPing {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* Scanning line over the hero visual */
+.hero-visual::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60%;
+  height: 60%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(6, 182, 212, 0.1) 80%, rgba(34, 211, 238, 0.5) 100%);
+  animation: scanDown 7s linear infinite;
+  will-change: transform;
+}
+@keyframes scanDown {
+  0%   { transform: translateY(0); opacity: 0; }
+  6%   { opacity: 1; }
+  62%  { transform: translateY(270%); opacity: 1; }
+  70%, 100% { transform: translateY(270%); opacity: 0; }
+}
+
+/* Terminal caption */
+.term-line {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e2e8f0;
+}
+.term-prompt { color: #34d399; margin-right: 6px; }
+.term-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  background: var(--brand-cyan);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.hero-visual-caption { min-height: 42px; }
+@media (max-width: 520px) { .hero-visual-caption > span:last-child { display: none; } }
+
+/* Primary button shine (hover + one-time sweep on hero CTA) */
+.btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  translate: -130% 0;
+  transition: translate 0.7s var(--ease-out);
+  pointer-events: none;
+}
+.btn-primary:hover::after { translate: 130% 0; }
+html.js-motion .hero-ctas .btn-primary::after { animation: ctaSweep 1.3s 1.3s var(--ease-out) 1 both; }
+@keyframes ctaSweep { from { translate: -130% 0; } to { translate: 130% 0; } }
+.btn svg { transition: translate var(--transition-fast); }
+.btn:hover svg:last-child { translate: 2px 0; }
+
+/* Page hero banners (inner pages) */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero > .container { position: relative; z-index: 1; }
+html.js-motion .page-hero .container > * { animation: heroIn 0.7s var(--ease-out) both; }
+html.js-motion .page-hero .container > :nth-child(2) { animation-delay: 0.08s; }
+html.js-motion .page-hero .container > :nth-child(3) { animation-delay: 0.16s; }
+html.js-motion .page-hero .container > :nth-child(4) { animation-delay: 0.24s; }
+.page-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand-cyan), transparent);
+  animation: sweepX 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes sweepX {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLL REVEAL (uses individual `translate`, hover `transform` untouched)
+   -------------------------------------------------------------------------- */
+html.js-motion .rv {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out), scale 0.6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+html.js-motion .rv[data-rv="left"]  { translate: -28px 0; }
+html.js-motion .rv[data-rv="right"] { translate: 28px 0; }
+html.js-motion .rv[data-rv="fade"]  { translate: 0 0; }
+html.js-motion .rv[data-rv="scale"] { translate: 0 0; scale: 0.97; }
+html.js-motion .rv.is-in { opacity: 1; translate: 0 0; scale: 1; }
+html.js-motion .rv.rv-instant { transition: none; }
+
+@media (max-width: 768px) {
+  html.js-motion .rv[data-rv="left"],
+  html.js-motion .rv[data-rv="right"] { translate: 0 18px; }
+  html.js-motion .rv.is-in { translate: 0 0; }
+}
+
+/* --------------------------------------------------------------------------
+   3. CARDS
+   -------------------------------------------------------------------------- */
+.card-interactive:hover {
+  box-shadow: var(--shadow-md), 0 0 0 3px rgba(6, 182, 212, 0.14);
+}
+
+.domain-icon {
+  transition: background-color var(--transition-base), color var(--transition-base), translate var(--transition-base), scale var(--transition-base), rotate var(--transition-base);
+}
+.domain-card:hover .domain-icon,
+.contact-channel-card:hover .domain-icon {
+  background: var(--brand-cyan);
+  color: var(--navy);
+  translate: 0 -2px;
+  scale: 1.07;
+  rotate: -4deg;
+}
+.domain-icon svg { transition: scale var(--transition-base); }
+.domain-card:hover .domain-icon svg { scale: 1.08; }
+
+.resource-card-footer svg { transition: translate var(--transition-fast); }
+.resource-card:hover .resource-card-footer svg { translate: 3px -3px; }
+
+.article-card .article-card-title a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease-out), color var(--transition-fast); }
+.article-card:hover .article-card-title a { background-size: 100% 1px; }
+
+.latest-thumb { transition: scale var(--transition-slow); }
+.latest-item:hover .latest-thumb { scale: 1.03; }
+
+.subcategory-tile { transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast); }
+
+/* --------------------------------------------------------------------------
+   4. NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header { transition: box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+.site-header.is-scrolled { box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35); border-bottom-color: rgba(34, 211, 238, 0.22); }
+
+.primary-nav { position: relative; }
+.primary-nav .nav-link.active { box-shadow: none; }
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--brand-cyan);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out), width 0.35s var(--ease-out), opacity 0.2s;
+}
+.nav-indicator.no-anim { transition: none; }
+
+/* Categories dropdown */
+.nav-item { position: relative; display: flex; }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 340px;
+  padding: 8px;
+  background: var(--navy-2);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+  transition: opacity 0.2s var(--ease-out), translate 0.25s var(--ease-out), visibility 0s 0.2s;
+  z-index: 5;
+}
+.nav-dropdown::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.has-dropdown:hover .nav-dropdown,
+.has-dropdown:focus-within .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+.nav-dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), translate var(--transition-fast);
+}
+.nav-dropdown-link:hover, .nav-dropdown-link:focus-visible { background: rgba(6, 182, 212, 0.12); translate: 3px 0; color: #fff; }
+.nav-dd-icon {
+  flex: 0 0 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 182, 212, 0.12);
+  color: #22d3ee;
+}
+.nav-dd-icon svg { width: 18px; height: 18px; }
+.nav-dropdown-link strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+.nav-dropdown-link small { display: block; font-size: 0.76rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 250px; }
+
+/* Animated mobile drawer */
+.mobile-drawer {
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-out), transform 0.3s var(--ease-out), visibility 0s 0.3s;
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}
+.mobile-drawer.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+  animation: none;
+}
+.mobile-nav-list li { opacity: 0; translate: 0 -8px; transition: opacity 0.3s var(--ease-out), translate 0.3s var(--ease-out); }
+.mobile-drawer.open .mobile-nav-list li { opacity: 1; translate: 0 0; }
+.mobile-drawer.open li:nth-child(1) { transition-delay: 0.04s; }
+.mobile-drawer.open li:nth-child(2) { transition-delay: 0.08s; }
+.mobile-drawer.open li:nth-child(3) { transition-delay: 0.12s; }
+.mobile-drawer.open li:nth-child(4) { transition-delay: 0.16s; }
+.mobile-drawer.open li:nth-child(5) { transition-delay: 0.2s; }
+.mobile-drawer.open li:nth-child(6) { transition-delay: 0.24s; }
+.mobile-drawer.open li:nth-child(7) { transition-delay: 0.28s; }
+.mobile-menu-btn svg { transition: rotate 0.3s var(--ease-out); }
+
+/* Animated search panel + lightbox */
+.modal-backdrop {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-out), visibility 0s 0.22s;
+}
+.modal-backdrop.open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+  animation: none;
+}
+.modal-panel {
+  transform: translateY(-14px) scale(0.98);
+  transition: transform 0.3s var(--ease-out);
+}
+.modal-backdrop.open .modal-panel { transform: none; }
+.search-result-item { animation: resultIn 0.28s var(--ease-out) both; }
+.search-result-item:nth-child(2) { animation-delay: 0.03s; }
+.search-result-item:nth-child(3) { animation-delay: 0.06s; }
+.search-result-item:nth-child(4) { animation-delay: 0.09s; }
+.search-result-item:nth-child(5) { animation-delay: 0.12s; }
+.search-result-item:nth-child(n+6) { animation-delay: 0.15s; }
+@keyframes resultIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Smooth accordion */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding: 0 var(--space-5);
+  visibility: hidden;
+  transition: grid-template-rows 0.3s var(--ease-out), padding-bottom 0.3s var(--ease-out), visibility 0s 0.3s;
+}
+.accordion-content > * { overflow: hidden; min-height: 0; margin: 0; }
+.accordion-item.open .accordion-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  padding-bottom: var(--space-5);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* --------------------------------------------------------------------------
+   5. TECHNICAL EFFECTS
+   -------------------------------------------------------------------------- */
+.stat-value { font-variant-numeric: tabular-nums; }
+
+.cli-ln { display: block; animation: cliLine 0.4s var(--ease-out) both; animation-delay: var(--d, 0ms); animation-play-state: paused; }
+.cli-play .cli-ln { animation-play-state: running; }
+@keyframes cliLine { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* --------------------------------------------------------------------------
+   6. ARTICLE PAGE
+   -------------------------------------------------------------------------- */
+.reading-progress {
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: none;
+  will-change: transform;
+}
+
+.toc-list { position: relative; }
+.toc-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 0;
+  border-radius: 2px;
+  background: var(--brand-cyan);
+  opacity: 0;
+  pointer-events: none;
+  list-style: none;
+  transition: transform 0.35s var(--ease-out), height 0.35s var(--ease-out), opacity 0.2s;
+}
+.toc-list.has-ind .toc-link.active { border-left-color: transparent; }
+
+.target-flash { animation: targetFlash 1.8s var(--ease-out); }
+@keyframes targetFlash {
+  0%   { background-color: rgba(6, 182, 212, 0.22); box-shadow: -10px 0 0 rgba(6, 182, 212, 0.22), 10px 0 0 rgba(6, 182, 212, 0.22); }
+  100% { background-color: transparent; box-shadow: none; }
+}
+
+.copy-btn.copied { animation: copyPop 0.4s var(--ease-out); }
+@keyframes copyPop { 0% { transform: scale(0.92); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.copy-btn.copied svg polyline,
+.toast.show svg polyline { stroke-dasharray: 30; stroke-dashoffset: 30; animation: drawCheck 0.4s 0.05s var(--ease-out) forwards; }
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+.code-block { transition: box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out); }
+.code-block.copy-flash { box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.35), var(--shadow-md); border-color: var(--brand-cyan); }
+
+/* --------------------------------------------------------------------------
+   Reduced motion: hard stop for anything continuous
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero-visual::after, .page-hero::after, .pulse-dot::after, .term-caret { animation: none !important; }
+  .hero-visual::after, .page-hero::after, .pulse-dot::after { display: none; }
+  .hero-canvas { display: none; }
+}

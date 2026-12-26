@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-label="Wazuh SIEM Home Lab SOC Architecture">
+  <rect width="920" height="440" fill="#050b1a"/>
+  <text x="460" y="34" text-anchor="middle" fill="#f1f5f9" font-family="Inter, sans-serif" font-size="17" font-weight="700">Wazuh SIEM Home Lab Architecture (Centralized SOC Pipeline)</text>
+
+  <!-- Left: Endpoints -->
+  <g transform="translate(150 120)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-100" y="-34" width="200" height="68" rx="10" fill="#0b1d40" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="0" y="-6" fill="#93c5fd" font-size="12" font-weight="700">Ubuntu Server VM</text>
+    <text x="0" y="14" fill="#cbd5e1" font-size="10">Wazuh Agent · auth.log</text>
+  </g>
+  <g transform="translate(150 230)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-100" y="-34" width="200" height="68" rx="10" fill="#0b1d40" stroke="#3b82f6" stroke-width="1.8"/>
+    <text x="0" y="-6" fill="#93c5fd" font-size="12" font-weight="700">Windows 10/11 VM</text>
+    <text x="0" y="14" fill="#cbd5e1" font-size="10">Agent · Sysmon · EventLog</text>
+  </g>
+  <g transform="translate(150 340)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-100" y="-34" width="200" height="68" rx="10" fill="#231c0e" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="0" y="-6" fill="#fcd34d" font-size="12" font-weight="700">Firewall / MikroTik</text>
+    <text x="0" y="14" fill="#cbd5e1" font-size="10">Syslog UDP/TCP 514</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#22d3ee" stroke-width="2.2" fill="none">
+    <path d="M250 120 L355 210"/>
+    <path d="M250 230 L355 230"/>
+    <path d="M250 340 L355 250"/>
+    <line x1="565" y1="230" x2="645" y2="230"/>
+  </g>
+  <text x="305" y="148" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="10">TCP 1514</text>
+
+  <!-- Center: Wazuh Server -->
+  <g transform="translate(460 230)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-105" y="-92" width="210" height="184" rx="14" fill="#0f2857" stroke="#22d3ee" stroke-width="2.5"/>
+    <text x="0" y="-56" fill="#67e8f9" font-size="14" font-weight="700">WAZUH MANAGER</text>
+    <rect x="-82" y="-34" width="164" height="32" rx="6" fill="#07132b" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text x="0" y="-14" fill="#f1f5f9" font-size="11">Decoders &amp; XML Rules</text>
+    <rect x="-82" y="8" width="164" height="32" rx="6" fill="#07132b" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="0" y="28" fill="#6ee7b7" font-size="11">FIM · SCA · Vuln Check</text>
+    <text x="0" y="68" fill="#94a3b8" font-size="10">10.10.20.50 (4 vCPU / 8GB)</text>
+  </g>
+
+  <!-- Right: Indexer & Dashboard -->
+  <g transform="translate(755 170)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-108" y="-44" width="216" height="88" rx="12" fill="#0c2627" stroke="#10b981" stroke-width="2"/>
+    <text x="0" y="-12" fill="#6ee7b7" font-size="13" font-weight="700">WAZUH INDEXER</text>
+    <text x="0" y="10" fill="#cbd5e1" font-size="11">OpenSearch Storage</text>
+    <text x="0" y="28" fill="#94a3b8" font-size="10">TCP 9200 (TLS)</text>
+  </g>
+  <g transform="translate(755 290)" font-family="JetBrains Mono, monospace" text-anchor="middle">
+    <rect x="-108" y="-44" width="216" height="88" rx="12" fill="#0d2247" stroke="#60a5fa" stroke-width="2"/>
+    <text x="0" y="-12" fill="#93c5fd" font-size="13" font-weight="700">WAZUH DASHBOARD</text>
+    <text x="0" y="10" fill="#cbd5e1" font-size="11">Alerts · MITRE ATT&amp;CK</text>
+    <text x="0" y="28" fill="#94a3b8" font-size="10">HTTPS 443 (Analyst UI)</text>
+  </g>
+  <line x1="755" y1="214" x2="755" y2="246" stroke="#6ee7b7" stroke-width="2"/>
+</svg>
