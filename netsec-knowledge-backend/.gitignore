@@ -1,0 +1,9 @@
+# Never commit local or production database credentials
+config/env.local.php
+infinityfree-upload/
+infinityfree-htdocs-upload.zip
+infinityfree-fullstack-upload.zip
+logs/*.log
+public/uploads/lessons/*
+!public/uploads/lessons/.gitkeep
+!public/uploads/lessons/.htaccess

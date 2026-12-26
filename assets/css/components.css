@@ -1228,6 +1228,84 @@ html[lang="km"] .category-nav-label { text-transform: none; letter-spacing: 0; f
 .site-footer .brand { color: #ffffff; }
 .site-footer .footer-links a:hover { color: var(--accent-cyan-bright); }
 
+/* Website Visitor Counter Strip (positioned cleanly right above the Footer) */
+.visitor-section {
+  background: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-5);
+}
+
+.visitor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.visitor-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.visitor-total strong {
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.visitor-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+  flex-shrink: 0;
+}
+
+.visitor-countries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.visitor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.visitor-flag {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.visitor-count {
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .visitor-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* Prevent long words / code from forcing horizontal scroll */
 .card, .cmd-card, .article-card-body { min-width: 0; overflow-wrap: anywhere; }
 

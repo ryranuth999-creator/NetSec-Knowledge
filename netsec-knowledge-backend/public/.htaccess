@@ -1,0 +1,13 @@
+# NetSec Knowledge — Public Security Rules (InfinityFree Compatible)
+Options -Indexes
+
+# Block direct access to dotfiles (.htaccess, .env, .gitignore)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

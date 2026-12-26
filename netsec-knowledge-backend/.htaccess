@@ -1,0 +1,15 @@
+# ============================================================================
+# NetSec Knowledge Backend — InfinityFree Root .htaccess (Stage 10)
+# Upload this file into /htdocs/ alongside config/, includes/, logs/, public/
+# ============================================================================
+
+Options -Indexes
+RewriteEngine On
+
+# 1. Block direct HTTP access to all internal directories and dotfiles
+RewriteRule ^(config|includes|database|logs|tests|docs)(/|$) - [F,L,NC]
+RewriteRule ^\. - [F,L]
+
+# 2. Route all public requests seamlessly into /public/ without changing URLs
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

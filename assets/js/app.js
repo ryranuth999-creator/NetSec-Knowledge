@@ -111,6 +111,7 @@
         if (added) {
           renderCategoryNav();
           renderFooter();
+          if (cachedVisitorStats) renderVisitorStats(cachedVisitorStats);
           document.dispatchEvent(new CustomEvent('netsec:categoriesloaded'));
         }
         return CATEGORIES;
@@ -600,8 +601,109 @@
     document.addEventListener('netsec:langchange', () => {
       renderFooter();
       renderCategoryNav();
+      if (cachedVisitorStats) renderVisitorStats(cachedVisitorStats);
       applyStaticTranslations(document);
     });
+  }
+
+  /* Privacy-Friendly Unique Visitor Counter (counted once per browser) */
+  let cachedVisitorStats = null;
+
+  function countryCodeToFlag(code) {
+    const c = String(code || '').toUpperCase();
+    if (c === 'LO') return '🖥️';
+    if (!/^[A-Z]{2}$/.test(c) || c === 'UN') return '🌐';
+    return String.fromCodePoint(0x1f1e6 + (c.charCodeAt(0) - 65), 0x1f1e6 + (c.charCodeAt(1) - 65));
+  }
+
+  function ensureVisitorSection() {
+    let section = document.getElementById('visitor-stats-section');
+    if (section) return section;
+    const footerHost = document.getElementById('site-footer');
+    if (!footerHost) return null;
+    section = document.createElement('section');
+    section.id = 'visitor-stats-section';
+    section.className = 'visitor-section';
+    section.setAttribute('aria-label', 'Website Visitor Statistics');
+    section.hidden = true;
+    section.innerHTML = '<div class="container"><div class="visitor-bar" id="visitor-stats-bar" aria-live="polite"></div></div>';
+    footerHost.insertAdjacentElement('beforebegin', section);
+    return section;
+  }
+
+  function renderVisitorStats(stats) {
+    const section = ensureVisitorSection();
+    const host = document.getElementById('visitor-stats-bar');
+    if (!section || !host || !stats) return;
+
+    const total = Number(stats.total_visitors || 0).toLocaleString('en-US');
+    const countries = Array.isArray(stats.countries) ? stats.countries : [];
+    const label = getLang() === 'km' ? 'អ្នកចូលមើលគេហទំព័រសរុប' : 'Total Unique Visitors';
+
+    const countryChips = countries
+      .map((c) => {
+        const flag = countryCodeToFlag(c.country_code);
+        return `<span class="visitor-chip" title="${escapeHtml(c.country_name)}">
+          <span class="visitor-flag" aria-hidden="true">${flag}</span>
+          <span class="visitor-country">${escapeHtml(c.country_name)}</span>
+          <strong class="visitor-count">${Number(c.visitors || 0).toLocaleString('en-US')}</strong>
+        </span>`;
+      })
+      .join('');
+
+    section.hidden = false;
+    host.innerHTML = `
+      <div class="visitor-total">
+        <span class="visitor-dot" aria-hidden="true"></span>
+        <span>${escapeHtml(label)}:</span>
+        <strong>${escapeHtml(total)}</strong>
+      </div>
+      ${countryChips ? `<div class="visitor-countries">${countryChips}</div>` : ''}
+    `;
+  }
+
+  function initVisitorCounter() {
+    if (!window.NETSEC_API || !window.NETSEC_API.isApiEnabled()) return;
+    const base = window.NETSEC_API.getApiBase();
+    if (!base) return;
+
+    const ID_KEY = 'netsec_visitor_id';
+    const COUNTED_KEY = 'netsec_visitor_counted';
+
+    let visitorId = '';
+    let alreadyCounted = false;
+    try {
+      visitorId = localStorage.getItem(ID_KEY) || '';
+      if (!visitorId) {
+        visitorId = (window.crypto && window.crypto.randomUUID)
+          ? window.crypto.randomUUID()
+          : 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(ID_KEY, visitorId);
+      }
+      alreadyCounted = localStorage.getItem(COUNTED_KEY) === '1';
+    } catch (_) {
+      visitorId = 'v-session-' + Date.now();
+    }
+
+    const req = alreadyCounted
+      ? fetch(`${base}/api/visitors.php`, { method: 'GET', headers: { Accept: 'application/json' } })
+      : fetch(`${base}/api/visitors.php`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ visitor_id: visitorId }),
+        });
+
+    req
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.success) return;
+        if (!alreadyCounted) {
+          try { localStorage.setItem(COUNTED_KEY, '1'); } catch (_) { /* ignore */ }
+        }
+        cachedVisitorStats = data;
+        renderVisitorStats(data);
+      })
+      .catch(() => { /* silently stay hidden if backend is offline */ });
   }
 
   function initApp() {
@@ -612,6 +714,7 @@
     bindGlobalEvents();
     applyStaticTranslations(document);
     loadCategories();
+    initVisitorCounter();
   }
 
   if (document.readyState === 'loading') {

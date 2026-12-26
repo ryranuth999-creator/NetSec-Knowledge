@@ -35,11 +35,13 @@
       en: 'Learn Networking. Understand Security. Share Knowledge.',
       km: 'រៀនបណ្តាញកុំព្យូទ័រ។ យល់ពីសន្តិសុខ។ ចែករំលែកចំណេះដឹង។'
     },
-    siteUrl: 'https://ryranuth999-creator.github.io/NetSec-Knowledge',
-    // Uses local PHP backend on localhost, and InfinityFree backend in production
+    siteUrl: 'https://netsec.42web.io',
+    // Localhost -> local PHP server; InfinityFree (*.42web.io) -> same-origin /backend/public; GitHub Pages -> static mode
     apiBaseUrl: /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
       ? 'http://127.0.0.1:8080'
-      : 'https://netsec-backend.42web.io',
+      : window.location.hostname.endsWith('42web.io')
+        ? '/backend/public'
+        : '',
     author: {
       name: 'Nuth Kach',
       role: {
